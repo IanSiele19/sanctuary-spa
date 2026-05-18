@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanctuary Spa: A faith-rooted wellness sanctuary in Nairobi offering holistic restoration for body, mind, and spirit through professional spa treatments and spiritual renewal.">
+  <meta name="theme-color" content="#F5F1ED">
+  <title>Sanctuary Spa - Holistic Wellness for Body, Mind & Spirit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container flex-between">
+      <div class="nav-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2c1.1 0 2 .9 2 2 0 2.3-1.5 4.3-3.5 5 2 .7 3.5 2.7 3.5 5 0 3-2.2 5.5-5 5.5S3 14.3 3 11.3c0-2.3 1.5-4.3 3.5-5C4.5 5.3 3 3.3 3 1c0-1.1.9-2 2-2h7z"/>
+        </svg>
+        <span>Sanctuary Spa</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="booking.html">booking</a></li>
+      </ul>
+      <button class="btn btn-primary"> <a href="booking.html">Book Now</a></button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background" style="background-image: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663591878697/5x2ynXdQkbEaTNwGRshBNB/sanctuary-hero-main-FzoCmTD655cMUZihZFeRHV.webp');">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-text animate-fade-in-up">
+        <p class="hero-label">Welcome to Sanctuary</p>
+        <h1>Rest. Renew. Reconnect.</h1>
+        <p class="hero-description">
+          A faith-rooted wellness sanctuary designed for women seeking holistic restoration—body, mind, and spirit. Experience intentional care in a space of safety and peace.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary">Book Your Sanctuary</button>
+          <button class="btn btn-secondary">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Mission</h2>
+        <p class="section-subtitle">
+          To provide a peaceful, restorative space where women experience healing, rest, and spiritual renewal through intentional care.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <h3 class="card-title">Compassionate Care</h3>
+          <p class="card-description">Every service is delivered with warmth, respect, and genuine care for your wellbeing.</p>
+        </div>
+        <div class="card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+          </svg>
+          <h3 class="card-title">Holistic Wellness</h3>
+          <p class="card-description">We address body, mind, and spirit—not just physical relaxation, but true restoration.</p>
+        </div>
+        <div class="card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          </svg>
+          <h3 class="card-title">Spiritual Grounding</h3>
+          <p class="card-description">Faith-rooted atmosphere that honors your spiritual journey and promotes inner peace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Carousel Section -->
+  <section class="carousel-section">
+    <div class="container">
+      <h2 class="section-title">Signature Experiences</h2>
+      <div class="carousel-container">
+        <div class="carousel-main">
+          <img id="carouselImage" src="https://d2xsxph8kpxj0f.cloudfront.net/310519663591878697/5x2ynXdQkbEaTNwGRshBNB/sanctuary-soaking-therapy-Ji52yfVcro37Kd4ceDAbwW.webp" alt="Soaking Therapy">
+          <div class="carousel-overlay">
+            <h3 id="carouselTitle">Soaking Therapy</h3>
+            <p id="carouselDescription">Our signature experience: Scripture, worship, and rest in warm waters infused with essential oils and rose petals.</p>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" onclick="prevSlide()">←</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" onclick="nextSlide()">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p class="section-subtitle">
+          Carefully curated treatments designed to restore your body, calm your mind, and renew your spirit.
+        </p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card service-card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          </svg>
+          <h3 class="card-title">Massage Therapy</h3>
+          <p class="card-description">Professional therapeutic massage to release tension and restore balance.</p>
+          <div class="service-price">
+            <p class="price">KES 4,500</p>
+            <p class="duration">60 minutes</p>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;">Learn More</button>
+        </div>
+        <div class="card service-card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+          </svg>
+          <h3 class="card-title">Facial Treatments</h3>
+          <p class="card-description">Premium skincare treatments for radiant, nourished skin.</p>
+          <div class="service-price">
+            <p class="price">KES 3,500</p>
+            <p class="duration">45 minutes</p>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;">Learn More</button>
+        </div>
+        <div class="card service-card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <h3 class="card-title">Soaking Therapy</h3>
+          <p class="card-description">Signature experience with scripture, worship, and spiritual renewal.</p>
+          <div class="service-price">
+            <p class="price">KES 5,500</p>
+            <p class="duration">90 minutes</p>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;">Learn More</button>
+        </div>
+        <div class="card service-card">
+          <svg class="card-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          </svg>
+          <h3 class="card-title">Body Treatments</h3>
+          <p class="card-description">Holistic body care with natural products and aromatherapy.</p>
+          <div class="service-price">
+            <p class="price">KES 4,000</p>
+            <p class="duration">60 minutes</p>
+          </div>
+          <button class="btn btn-outline" style="width: 100%;">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+ 
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container text-center">
+      <h2>Ready to Restore?</h2>
+      <p>Book your sanctuary experience today. Whether it's your first visit or you're returning for renewal, we're here to welcome you.</p>
+      <button class="btn btn-primary">Book Your Appointment</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="nav-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2c1.1 0 2 .9 2 2 0 2.3-1.5 4.3-3.5 5 2 .7 3.5 2.7 3.5 5 0 3-2.2 5.5-5 5.5S3 14.3 3 11.3c0-2.3 1.5-4.3 3.5-5C4.5 5.3 3 3.3 3 1c0-1.1.9-2 2-2h7z"/>
+            </svg>
+            <span>Sanctuary Spa</span>
+          </div>
+          <p>A faith-rooted wellness sanctuary for holistic restoration.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Massage Therapy</a></li>
+            <li><a href="#services">Facial Treatments</a></li>
+            <li><a href="#services">Soaking Therapy</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+            <li><a href="#">Booking</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sanctuary Spa. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/carousel.js"></script>
+</body>
+</html>

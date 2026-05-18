@@ -1,0 +1,287 @@
+/* ============================================
+   HOME PAGE STYLES
+   ============================================ */
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(245, 241, 237, 0.8), rgba(245, 241, 237, 0.5), transparent);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: var(--spacing-xl) 0;
+}
+
+.hero-text {
+  max-width: 600px;
+}
+
+.hero-label {
+  color: var(--color-gold);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  color: var(--color-charcoal);
+  opacity: 0.9;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .hero-buttons {
+    flex-direction: row;
+  }
+}
+
+/* Mission Section */
+.mission {
+  background: linear-gradient(to bottom, var(--color-cream), rgba(232, 213, 204, 0.2));
+}
+
+/* Carousel Section */
+.carousel-section {
+  padding: var(--spacing-3xl) 0;
+}
+
+.carousel-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.carousel-main {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  height: 400px;
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (min-width: 768px) {
+  .carousel-main {
+    height: 500px;
+  }
+}
+
+.carousel-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+.carousel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  color: white;
+  padding: var(--spacing-lg);
+  z-index: 10;
+}
+
+.carousel-overlay h3 {
+  color: white;
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.75rem;
+}
+
+.carousel-overlay p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(212, 165, 116, 0.1);
+  border: none;
+  color: var(--color-gold);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-btn:hover {
+  background-color: rgba(212, 165, 116, 0.2);
+}
+
+.carousel-dots {
+  display: flex;
+  gap: var(--spacing-sm);
+  justify-content: center;
+  flex: 1;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(212, 165, 116, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  background-color: var(--color-gold);
+  width: 32px;
+  border-radius: 4px;
+}
+
+/* Services Section */
+.services {
+  background-color: rgba(232, 213, 204, 0.1);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-price {
+  border-top: 1px solid var(--color-blush);
+  padding-top: var(--spacing-md);
+  margin-top: auto;
+  margin-bottom: var(--spacing-md);
+}
+
+.service-price .price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.service-price .duration {
+  font-size: 0.75rem;
+  color: var(--color-charcoal);
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* Testimonials Section */
+.testimonials {
+  background: linear-gradient(to bottom, var(--color-cream), rgba(232, 213, 204, 0.2));
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.stars {
+  color: var(--color-gold);
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: var(--color-charcoal);
+  opacity: 0.85;
+  margin-bottom: var(--spacing-md);
+  flex-grow: 1;
+  line-height: 1.8;
+}
+
+.testimonial-author {
+  border-top: 1px solid var(--color-blush);
+  padding-top: var(--spacing-md);
+}
+
+.author-name {
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.author-role {
+  font-size: 0.875rem;
+  color: var(--color-charcoal);
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* CTA Section */
+.cta {
+  background-color: rgba(212, 165, 116, 0.1);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-3xl) var(--spacing-lg);
+  margin: var(--spacing-3xl) 0;
+}
+
+.cta h2 {
+  margin-bottom: var(--spacing-md);
+}
+
+.cta p {
+  max-width: 600px;
+  margin: 0 auto var(--spacing-lg);
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 70vh;
+  }
+  
+  .carousel-main {
+    height: 300px;
+  }
+  
+  .carousel-overlay h3 {
+    font-size: 1.25rem;
+  }
+  
+  .carousel-overlay p {
+    font-size: 0.85rem;
+  }
+}

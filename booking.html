@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment - Sanctuary Spa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --spa-primary: #8B7355;
+            --spa-secondary: #D4A574;
+            --spa-accent: #E8D5C4;
+            --spa-dark: #5C4A3D;
+            --spa-light: #F5F1ED;
+        }
+
+        body {
+            background-color: var(--spa-light);
+        }
+
+        .booking-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .booking-header {
+            background: linear-gradient(135deg, var(--spa-primary) 0%, var(--spa-dark) 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .booking-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--spa-primary);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--spa-primary);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--spa-primary);
+            box-shadow: 0 0 0 0.2rem rgba(139, 115, 85, 0.25);
+        }
+
+        .btn-book {
+            background-color: var(--spa-primary);
+            border-color: var(--spa-primary);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-book:hover {
+            background-color: var(--spa-dark);
+            border-color: var(--spa-dark);
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            border-color: #25D366;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1fa857;
+            border-color: #1fa857;
+            color: white;
+        }
+
+        .service-card {
+            border: 2px solid #ddd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--spa-primary);
+            background-color: var(--spa-accent);
+        }
+
+        .service-card.selected {
+            border-color: var(--spa-primary);
+            background-color: var(--spa-accent);
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.2);
+        }
+
+        .service-name {
+            font-weight: 600;
+            color: var(--spa-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-duration {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .service-price {
+            color: var(--spa-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .payment-option {
+            border: 2px solid #ddd;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-option:hover {
+            border-color: var(--spa-primary);
+            background-color: #f9f9f9;
+        }
+
+        .payment-option.active {
+            border-color: var(--spa-primary);
+            background-color: var(--spa-accent);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            color: var(--spa-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .payment-form {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .therapist-option {
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .therapist-option:hover {
+            background-color: var(--spa-accent);
+        }
+
+        .therapist-option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .summary-box {
+            background-color: var(--spa-accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--spa-primary);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--spa-primary);
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: #ddd;
+            margin: 0 0.5rem;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .step.active {
+            background-color: var(--spa-primary);
+            color: white;
+        }
+
+        .step.completed {
+            background-color: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand brand-name" href="index.html" style="color: var(--spa-primary) !important;">Sanctuary Spa</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="booking.html">Book Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="booking-header">
+        <div class="container">
+            <h1><i class="fas fa-calendar-check"></i> Book Your Spa Appointment</h1>
+            <p>Experience relaxation and rejuvenation at Sanctuary Spa</p>
+        </div>
+    </div>
+
+    <!-- Booking Container -->
+    <div class="container booking-container">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="step1">1. Select Service</div>
+            <div class="step" id="step2">2. Choose Time</div>
+            <div class="step" id="step3">3. Your Details</div>
+            <div class="step" id="step4">4. Payment</div>
+        </div>
+
+        <form id="bookingForm">
+            <!-- Step 1: Select Service -->
+            <div class="booking-card" id="serviceStep">
+                <h2 class="section-title"><i class="fas fa-spa"></i> Select Your Service</h2>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'massage', 'Swedish Massage', 3500, '60 min')">
+                            <div class="service-name"><i class="fas fa-hands"></i> Swedish Massage</div>
+                            <div class="service-duration">60 minutes</div>
+                            <div class="service-price">KSh 3,500</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'facial', 'Facial Treatment', 2800, '45 min')">
+                            <div class="service-name"><i class="fas fa-face-smile"></i> Facial Treatment</div>
+                            <div class="service-duration">45 minutes</div>
+                            <div class="service-price">KSh 2,800</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'pedicure', 'Pedicure', 2200, '60 min')">
+                            <div class="service-name"><i class="fas fa-foot"></i> Pedicure</div>
+                            <div class="service-duration">60 minutes</div>
+                            <div class="service-price">KSh 2,200</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'manicure', 'Manicure', 1800, '45 min')">
+                            <div class="service-name"><i class="fas fa-hand-sparkles"></i> Manicure</div>
+                            <div class="service-duration">45 minutes</div>
+                            <div class="service-price">KSh 1,800</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'aromatherapy', 'Aromatherapy', 4500, '90 min')">
+                            <div class="service-name"><i class="fas fa-leaf"></i> Aromatherapy</div>
+                            <div class="service-duration">90 minutes</div>
+                            <div class="service-price">KSh 4,500</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="service-card" onclick="selectService(this, 'package', 'Full Spa Package', 9500, '3 hours')">
+                            <div class="service-name"><i class="fas fa-crown"></i> Full Spa Package</div>
+                            <div class="service-duration">3 hours</div>
+                            <div class="service-price">KSh 9,500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="selectedService" name="service" required>
+                <input type="hidden" id="selectedServiceName" name="serviceName">
+                <input type="hidden" id="selectedPrice" name="price">
+                <input type="hidden" id="selectedDuration" name="duration">
+            </div>
+
+            <!-- Step 2: Choose Time & Therapist -->
+            <div class="booking-card" id="timeStep" style="display:none;">
+                <h2 class="section-title"><i class="fas fa-clock"></i> Choose Date & Time</h2>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Appointment Date *</label>
+                        <input type="date" class="form-control" id="appointmentDate" name="date" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Appointment Time *</label>
+                        <input type="time" class="form-control" id="appointmentTime" name="time" required>
+                    </div>
+                </div>
+
+                <h4 class="mb-3">Select Your Preferred Therapist</h4>
+                <div class="therapist-option">
+                    <input type="radio" name="therapist" value="grace" id="therapist1">
+                    <label for="therapist1" class="mb-0">Grace Mwangi - Massage Therapy Specialist</label>
+                </div>
+                <div class="therapist-option">
+                    <input type="radio" name="therapist" value="sarah" id="therapist2">
+                    <label for="therapist2" class="mb-0">Sarah Kipchoge - Facial Treatment Expert</label>
+                </div>
+                <div class="therapist-option">
+                    <input type="radio" name="therapist" value="mary" id="therapist3">
+                    <label for="therapist3" class="mb-0">Mary Njeri - Beauty & Nails Specialist</label>
+                </div>
+                <div class="therapist-option">
+                    <input type="radio" name="therapist" value="any" id="therapist4" checked>
+                    <label for="therapist4" class="mb-0">Any Available Therapist</label>
+                </div>
+            </div>
+
+            <!-- Step 3: Your Details -->
+            <div class="booking-card" id="detailsStep" style="display:none;">
+                <h2 class="section-title"><i class="fas fa-user"></i> Your Information</h2>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" name="email" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" name="phone" placeholder="0796514324" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Customer Type</label>
+                        <select class="form-select" name="customerType">
+                            <option value="new">New Customer</option>
+                            <option value="returning">Returning Customer</option>
+                            <option value="vip">VIP Member</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Special Requests / Allergies</label>
+                    <textarea class="form-control" name="requests" rows="3" placeholder="Any allergies, preferences, or special requests..."></textarea>
+                </div>
+            </div>
+
+            <!-- Step 4: Payment -->
+            <div class="booking-card" id="paymentStep" style="display:none;">
+                <h2 class="section-title"><i class="fas fa-credit-card"></i> Select Payment Method</h2>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="payment-option active" onclick="selectPaymentMethod('mpesa')">
+                            <div class="payment-icon"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="payment-method-name">M-Pesa</div>
+                            <small>Mobile Money</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="payment-option" onclick="selectPaymentMethod('card')">
+                            <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="payment-method-name">Card</div>
+                            <small>Visa / Mastercard</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="payment-option" onclick="selectPaymentMethod('cash')">
+                            <div class="payment-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="payment-method-name">Cash</div>
+                            <small>Pay at Spa</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- M-Pesa Payment -->
+                <div id="mpesaPayment" class="payment-form">
+                    <h5 class="mb-3">M-Pesa Payment Details</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number (254...)</label>
+                        <input type="tel" class="form-control" name="mpesaPhone" placeholder="254796514324">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> You will receive an M-Pesa prompt on your phone to complete the payment.
+                    </div>
+                </div>
+
+                <!-- Card Payment -->
+                <div id="cardPayment" class="payment-form" style="display:none;">
+                    <h5 class="mb-3">Card Payment Details</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Cardholder Name</label>
+                        <input type="text" class="form-control" name="cardName" placeholder="John Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-control" name="cardNumber" placeholder="4111 1111 1111 1111" maxlength="19">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-control" name="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-control" name="cardCVV" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cash Payment -->
+                <div id="cashPayment" class="payment-form" style="display:none;">
+                    <h5 class="mb-3">Cash Payment</h5>
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> You will pay cash when you arrive at Sanctuary Spa.
+                    </div>
+                </div>
+
+                <!-- Booking Summary -->
+                <div class="summary-box mt-4">
+                    <h5 class="mb-3">Booking Summary</h5>
+                    <div class="summary-item">
+                        <span>Service:</span>
+                        <span id="summaryService">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date & Time:</span>
+                        <span id="summaryDateTime">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Therapist:</span>
+                        <span id="summaryTherapist">-</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount:</span>
+                        <span id="summaryTotal">KSh 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="booking-card">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-secondary w-100" id="prevBtn" style="display:none;" onclick="previousStep()">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-book" id="nextBtn" onclick="nextStep()">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row mt-3" id="finalButtons" style="display:none;">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-whatsapp" onclick="sendViaWhatsApp()">
+                            <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-book">
+                            <i class="fas fa-check"></i> Confirm Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h6 style="color: var(--spa-secondary);">Sanctuary Spa</h6>
+                    <p>Premium Spa & Wellness Center</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 style="color: var(--spa-secondary);">Contact</h6>
+                    <p><i class="fas fa-phone"></i> 0796514324<br>
+                    <i class="fas fa-envelope"></i> sigmarian256@gmail.com</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 style="color: var(--spa-secondary);">Hours</h6>
+                    <p>Mon - Sun: 8:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2026 Sanctuary Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentStep = 1;
+        let selectedServiceData = {};
+
+        function selectService(element, serviceId, serviceName, price, duration) {
+            document.querySelectorAll('.service-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            document.getElementById('selectedService').value = serviceId;
+            document.getElementById('selectedServiceName').value = serviceName;
+            document.getElementById('selectedPrice').value = price;
+            document.getElementById('selectedDuration').value = duration;
+            
+            selectedServiceData = { serviceId, serviceName, price, duration };
+        }
+
+        function selectPaymentMethod(method) {
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('active'));
+            event.target.closest('.payment-option').classList.add('active');
+            
+            document.querySelectorAll('.payment-form').forEach(el => el.style.display = 'none');
+            document.getElementById(method + 'Payment').style.display = 'block';
+        }
+
+        function nextStep() {
+            if (currentStep === 1 && !document.getElementById('selectedService').value) {
+                alert('Please select a service');
+                return;
+            }
+            if (currentStep === 2 && (!document.getElementById('appointmentDate').value || !document.getElementById('appointmentTime').value)) {
+                alert('Please select date and time');
+                return;
+            }
+            if (currentStep === 3 && (!document.getElementById('bookingForm').name.value)) {
+                alert('Please enter your name');
+                return;
+            }
+
+            if (currentStep < 4) {
+                currentStep++;
+                updateSteps();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateSteps();
+            }
+        }
+
+        function updateSteps() {
+            // Hide all steps
+            document.getElementById('serviceStep').style.display = 'none';
+            document.getElementById('timeStep').style.display = 'none';
+            document.getElementById('detailsStep').style.display = 'none';
+            document.getElementById('paymentStep').style.display = 'none';
+
+            // Show current step
+            if (currentStep === 1) document.getElementById('serviceStep').style.display = 'block';
+            if (currentStep === 2) document.getElementById('timeStep').style.display = 'block';
+            if (currentStep === 3) document.getElementById('detailsStep').style.display = 'block';
+            if (currentStep === 4) {
+                document.getElementById('paymentStep').style.display = 'block';
+                updateSummary();
+            }
+
+            // Update step indicators
+            for (let i = 1; i <= 4; i++) {
+                const stepEl = document.getElementById('step' + i);
+                if (i < currentStep) {
+                    stepEl.classList.add('completed');
+                    stepEl.classList.remove('active');
+                } else if (i === currentStep) {
+                    stepEl.classList.add('active');
+                    stepEl.classList.remove('completed');
+                } else {
+                    stepEl.classList.remove('active', 'completed');
+                }
+            }
+
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentStep > 1 ? 'block' : 'none';
+            document.getElementById('nextBtn').style.display = currentStep < 4 ? 'block' : 'none';
+            document.getElementById('finalButtons').style.display = currentStep === 4 ? 'flex' : 'none';
+        }
+
+        function updateSummary() {
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const therapist = document.querySelector('input[name="therapist"]:checked').value;
+            
+            document.getElementById('summaryService').textContent = selectedServiceData.serviceName || '-';
+            document.getElementById('summaryDateTime').textContent = date && time ? `${date} at ${time}` : '-';
+            document.getElementById('summaryTherapist').textContent = therapist || '-';
+            document.getElementById('summaryTotal').textContent = `KSh ${selectedServiceData.price || 0}`;
+        }
+
+        function sendViaWhatsApp() {
+            const name = document.querySelector('input[name="name"]').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const service = selectedServiceData.serviceName;
+            
+            const message = `Hello! I would like to book a ${service} appointment on ${date} at ${time}. My name is ${name}. Please confirm availability.`;
+            const whatsappURL = `https://wa.me/254796514324?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for booking with Sanctuary Spa! You will receive a confirmation shortly.');
+            this.reset();
+            currentStep = 1;
+            updateSteps();
+        });
+
+        // Initialize
+        updateSteps();
+    </script>
+</body>
+</html>
